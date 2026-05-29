@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Biblioteca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de color para un diseño limpio */
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --dark: #0f172a;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #334155;
+            --border: #e2e8f0;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            background-color: var(--bg); 
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Permite que el footer baje al final */
+        }
+
+        /* HEADER & NAV */
+        header { 
+            background-color: var(--dark); 
+            color: white; 
+            padding: 1.5rem; 
+            text-align: center; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            display: flex; /* Para alinear imagen y texto */
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header-logo {
+            height: 40px; /* Tamaño de la imagen del header */
+            width: auto;
+        }
+
+        header h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+
+        nav { 
+            background-color: var(--surface); 
+            padding: 1.2rem; 
+            text-align: center; 
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        nav a { 
+            color: var(--text); 
+            text-decoration: none; 
+            margin: 0 15px; 
+            font-weight: 500; 
+            transition: color 0.3s ease;
+            font-size: 15px;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        /* MAIN CONTENT (Estilo Tarjeta) */
+        main { 
+            flex: 1;
+            padding: 40px; 
+            max-width: 800px; 
+            width: 100%;
+            box-sizing: border-box;
+            margin: 40px auto; 
+            background: var(--surface); 
+            border-radius: 12px; 
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02); 
+            border: 1px solid var(--border);
+        }
+
+        h2 { margin-top: 0; color: var(--dark); font-weight: 600; }
+
+        /* MENSAJES DE ÉXITO */
+        .mensaje { 
+            background-color: #dcfce7; 
+            color: #166534; 
+            padding: 14px; 
+            border-radius: 8px; 
+            margin-bottom: 25px; 
+            text-align: center; 
+            font-weight: 500;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* FORMULARIOS MODERNIZADOS */
+        form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        
+        input, select, textarea {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        input[type="submit"] { 
+            background-color: var(--primary); 
+            color: white; 
+            padding: 14px; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 15px; 
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+        }
+
+        input[type="submit"]:hover { background-color: var(--primary-hover); }
+        input[type="submit"]:active { transform: scale(0.98); }
+
+        /* FOOTER DE TRES COLUMNAS */
+        .main-footer {
+            background-color: var(--dark);
+            color: #94a3b8;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .footer-left, .footer-right { flex: 1; }
+        .footer-right { text-align: right; }
+        
+        .footer-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer-logo img {
+            height: 35px; /* Tamaño del logo algo pequeño como pediste */
+            width: auto;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-logo img:hover { opacity: 1; }
+
+        /* Ajuste Responsivo para móviles */
+        @media (max-width: 650px) {
+            .main-footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .footer-left, .footer-right { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="{% static 'img/biblioteca.png' %}" alt="Icono Biblioteca" class="header-logo">
+        <h1>DAVS Gestor Biblioteca</h1>
+    </header>
+    
+    <nav>
+        <a href="{% url 'inicio' %}">Inicio</a>
+        <a href="{% url 'registrar_libro' %}">Añadir Libro</a>
+        <a href="{% url 'registrar_socio' %}">Añadir Socio</a>
+        <a href="{% url 'registrar_prestamo' %}">Préstamos</a>
+        <a href="{% url 'buscar_libro' %}">Buscar</a>
+    </nav>
+
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje {% if message.tags %}{{ message.tags }}{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-left">
+            Desarrollado por: Diego Videla Silva
+        </div>
+        <div class="footer-center footer-logo">
+            <img src="{% static 'img/logo.png' %}" alt="Logo Diego Videla Silva">
+        </div>
+        <div class="footer-right">
+            © 2026. Todos los derechos reservados.
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Ambientes Virtuales
+venv/
+.venv/
+env/
+
+# Archivos compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Configuración y Entorno
+.env
+.env.*
+
+# Base de datos local (evita subir datos de prueba a producción)
+db.sqlite3
+
+# Archivos del sistema operativo (Mac)
+.DS_Store
+.AppleDouble
+
+# Archivos estáticos y medios subidos por usuarios (opcional, si los tuvieras a futuro)
+media/
+staticfiles/
+
+# Archivos específicos del proyecto a ignorar
+contexto_proyecto.txt
+empaquetar1.py
