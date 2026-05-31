@@ -162,12 +162,49 @@
 
         /* Ajuste Responsivo para móviles */
         @media (max-width: 650px) {
+            /* 1. Header: Apilamos el logo y el texto en columna para evitar desbordes */
+            header {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 10px;
+            }
+            
+            header h1 { 
+                font-size: 22px; 
+            }
+
+            /* 2. Navegación: Usamos flex-wrap para que los enlaces bajen de línea ordenadamente */
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+                padding: 1rem;
+            }
+            
+            nav a {
+                margin: 0; /* Quitamos el margen fijo de 15px */
+                font-size: 14px;
+            }
+
+            /* 3. Contenedor Principal: Reducimos los márgenes agresivos de 40px */
+            main {
+                margin: 20px auto;
+                padding: 20px;
+                width: 90%; /* Garantiza un margen visual contra los bordes del teléfono */
+            }
+
+            /* 4. Footer: Mantenemos tu lógica original de columnas, pero reducimos el padding general */
             .main-footer {
                 flex-direction: column;
                 gap: 15px;
                 text-align: center;
+                padding: 20px;
             }
-            .footer-left, .footer-right { text-align: center; }
+            
+            .footer-left, .footer-right { 
+                text-align: center; 
+            }
         }
     </style>
 </head>
